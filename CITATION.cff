@@ -1,0 +1,79 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the paper that introduced Chauhan Weighted
+  Trajectory Analysis.
+title: "cwta: Chauhan Weighted Trajectory Analysis"
+type: software
+license: MIT
+authors:
+  - given-names: Utkarsh
+    family-names: Chauhan
+  - given-names: Daylen
+    family-names: Mackey
+version: 1.0.0
+date-released: "2026-12-06"
+repository-code: "https://github.com/CW-Trial-Analytics/cwta-python"
+url: "https://cwtrialanalytics.com"
+keywords:
+  - clinical trials
+  - survival analysis
+  - ordinal outcomes
+  - Kaplan-Meier
+  - log-rank test
+preferred-citation:
+  type: article
+  title: "Weighted Trajectory Analysis and Application to Clinical Outcome Assessment"
+  authors:
+    - given-names: Utkarsh
+      family-names: Chauhan
+      orcid: "https://orcid.org/0000-0002-4821-1443"
+    - given-names: Kaiqiong
+      family-names: Zhao
+      orcid: "https://orcid.org/0000-0003-0810-8764"
+    - given-names: John
+      family-names: Walker
+    - given-names: John R.
+      family-names: Mackey
+  journal: BioMedInformatics
+  volume: 3
+  issue: 4
+  start: 829
+  end: 852
+  year: 2023
+  doi: 10.3390/biomedinformatics3040052
+references:
+  - type: article
+    title: >-
+      Chauhan Weighted Trajectory Analysis Reduces Sample Size Requirements and Expedites
+      Time-to-Efficacy Signals in Advanced Cancer Clinical Trials
+    authors:
+      - given-names: Utkarsh
+        family-names: Chauhan
+      - given-names: Daylen
+        family-names: Mackey
+      - given-names: John R.
+        family-names: Mackey
+    journal: BioMedInformatics
+    volume: 4
+    issue: 3
+    start: 1703
+    end: 1712
+    year: 2024
+    doi: 10.3390/biomedinformatics4030092
+  - type: article
+    title: >-
+      Chauhan Weighted Trajectory Analysis of Combined Efficacy and Safety Outcomes for
+      Risk–Benefit Analysis
+    authors:
+      - given-names: Utkarsh
+        family-names: Chauhan
+      - given-names: Daylen
+        family-names: Mackey
+      - given-names: John R.
+        family-names: Mackey
+    journal: Pharmaceutical Statistics
+    volume: 24
+    issue: 3
+    number: e70014
+    year: 2025
+    doi: 10.1002/pst.70014

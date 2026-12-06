@@ -1,0 +1,16 @@
+.venv/
+venv/
+dist/
+build/
+*.egg-info
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+~$*
+.env
+
+# Never commit trial data. Add a synthetic template with an exception below.
+*.xlsx
+*.csv
+!tests/CWTA_*Template*.xlsx

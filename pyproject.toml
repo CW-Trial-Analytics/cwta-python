@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cwta"
+dynamic = ["version"]
+description = "Chauhan Weighted Trajectory Analysis"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Utkarsh Chauhan" },
+    { name = "Daylen Mackey" },
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "plotly",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+# Saving figures as images (write_image) needs kaleido, which drives a headless Chrome.
+export = [
+    "kaleido>=1.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "kaleido>=1.3.0",
+    "pytest",
+    "ruff",
+]
+
+[tool.hatch.version]
+path = "src/cwta/_version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore:Data Validation extension is not supported:UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
