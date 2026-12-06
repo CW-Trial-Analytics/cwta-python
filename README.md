@@ -264,13 +264,19 @@ CWTA compares with Kaplan-Meier.
 Python 3.12 or newer is required.
 
 ```bash
-pip install git+https://github.com/CW-Trial-Analytics/cwta-python
+pip install cwta
 ```
 
 Or, with uv:
 
 ```bash
-uv add git+https://github.com/CW-Trial-Analytics/cwta-python
+uv add cwta
+```
+
+To install the latest code from GitHub instead:
+
+```bash
+pip install git+https://github.com/CW-Trial-Analytics/cwta-python
 ```
 
 ## Analyze a trial
@@ -361,9 +367,8 @@ fig.write_html("cwta.html")
 ```
 
 `write_image` needs the `export` extra: install `cwta[export]` instead of `cwta` (for example
-`pip install "cwta[export] @ git+https://github.com/CW-Trial-Analytics/cwta-python"`). It also
-needs Google Chrome or Chromium. If you don't have either, run `plotly_get_chrome` once to
-download a copy for Plotly to use.
+`pip install "cwta[export]"`). It also needs Google Chrome or Chromium. If you don't have
+either, run `plotly_get_chrome` once to download a copy for Plotly to use.
 
 ## Combine efficacy and toxicity
 
