@@ -1,11 +1,12 @@
 name: Publish to PyPI
 
 # Publishes a release to PyPI through Trusted Publishing (OIDC): no API token is stored.
-# Runs when a release is published. The release workflow creates releases with the workflow
-# token, which does not trigger other workflows, so it starts this one with workflow_dispatch on
-# the release tag instead. To publish a tag by hand:
-#   gh workflow run publish.yaml --ref X.Y.Z
-# The pypi environment only accepts tag refs matching *.*.* and needs a reviewer's approval.
+# Run it by hand on a release tag after the release workflow has created it:
+#   gh workflow run publish.yaml --repo CW-Trial-Analytics/cwta-python --ref X.Y.Z
+# (Releases made with the workflow token don't trigger release events, and when the workflow token
+# started this run for 1.0.1, GitHub showed no approval button for the pypi environment.) It also
+# runs when someone publishes a release themselves. The pypi environment only accepts tag refs matching *.*.* and needs a
+# reviewer's approval.
 
 on:
   release:

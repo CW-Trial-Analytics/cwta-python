@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   release:
@@ -30,7 +29,4 @@ jobs:
             echo "Release $version already exists."
           else
             gh release create "$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Release $version"
-            # Releases made with the workflow token don't trigger other workflows, so start the
-            # PyPI publish on the new tag. It waits for approval in the pypi environment.
-            gh workflow run publish.yaml --repo "$GITHUB_REPOSITORY" --ref "$version"
           fi

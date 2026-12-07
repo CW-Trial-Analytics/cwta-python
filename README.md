@@ -109,7 +109,7 @@ last time they were seen.
 A state holds until the next assessment that changes it. S2, for example, is in state 3 from
 month 3 until month 5.
 
-![Eight small step plots, one per patient, of toxicity state against month](docs/images/patients.png)
+![Eight small step plots, one per patient, of toxicity state against month](https://raw.githubusercontent.com/CW-Trial-Analytics/cwta-python/main/docs/images/patients.png)
 
 *Each patient's state over time, with worse states lower down. A red square marks a death
 (S1, at month 4). A red cross marks the last time a patient was seen alive. S3 and N3 left the
@@ -124,7 +124,7 @@ assessment at month 8 isn't an event: it only records that S2 was still followed
 To use Kaplan-Meier on this trial, you'd choose an event such as "first severe
 toxicity" (state 2 or worse):
 
-![Kaplan-Meier curves: the standard arm falls to 0 by month 6, the new drug arm stays at 0.75](docs/images/kaplan_meier.png)
+![Kaplan-Meier curves: the standard arm falls to 0 by month 6, the new drug arm stays at 0.75](https://raw.githubusercontent.com/CW-Trial-Analytics/cwta-python/main/docs/images/kaplan_meier.png)
 
 *Time to first severe toxicity (state 2 or worse). Crosses mark censored patients.*
 
@@ -179,7 +179,7 @@ this example had started in state 2, both curves would start at 1 − (4 × 2)/1
 
 This is the plot the package makes for the example trial:
 
-![CWTA plot: the new drug's curve stays near 0.9 while the standard arm falls to about 0.4; p = 0.045](docs/images/cwta.png)
+![CWTA plot: the new drug's curve stays near 0.9 while the standard arm falls to about 0.4; p = 0.045](https://raw.githubusercontent.com/CW-Trial-Analytics/cwta-python/main/docs/images/cwta.png)
 
 How to read it:
 
@@ -333,7 +333,7 @@ so convert dates first. If your columns have other names, pass `patient_col`, `a
 ### From an Excel template
 
 The CWTA Excel templates (generic efficacy, CTCAE toxicity and RECIST 1.1 advanced cancer) hold
-the data and the settings. Filled-in examples are in [`tests/`](tests/). Fill one in with your
+the data and the settings. Filled-in examples are in [`tests/`](https://github.com/CW-Trial-Analytics/cwta-python/tree/main/tests). Fill one in with your
 trial and run:
 
 ```python
@@ -489,4 +489,4 @@ uv run ruff check
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/CW-Trial-Analytics/cwta-python/blob/main/LICENSE).
