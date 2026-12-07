@@ -29,7 +29,8 @@ DEFAULTS = {
 }
 
 # Trajectory plot layout. Positions given as fractions of the plot area ("paper" units).
-N_TICKS = 6  # x-axis ticks, each with a number-at-risk count below it
+MAX_TICKS = 11  # most x-axis ticks, each with a number-at-risk count below it
+TICK_STEPS = (1, 2, 5)  # tick spacing is one of these times a power of ten
 AT_RISK_ROWS_Y = (-0.2, -0.27)  # control row, experimental row
 AT_RISK_LABEL_X = -0.05
 P_VALUE_X = P_VALUE_Y = 0.05
@@ -65,7 +66,9 @@ def plot_trajectories(
     :return: The figure.
     """
     at_risk = result.at_risk()
-    ticks = np.unique(np.linspace(0, len(at_risk) - 1, num=N_TICKS).astype(int))
+    last = len(at_risk) - 1
+    step = tick_step(last)
+    ticks = np.arange(0, last + 1, step)
     fig = go.Figure()
     arms = [
         (result.control_name, result.control_curve, options["control_color"]),
@@ -117,7 +120,7 @@ def plot_trajectories(
         title={"text": options["title"], "x": 0.5, "xanchor": "center"},
         xaxis={
             "title": options["x_title"],
-            "range": [0, len(at_risk)],
+            "range": [0, last + step / 2],
             "tickvals": ticks,
             **AXIS_STYLE,
         },
@@ -130,6 +133,21 @@ def plot_trajectories(
     if options.get("font"):
         fig.update_layout(font={"family": options["font"]})
     return fig
+
+
+def tick_step(last: int) -> int:
+    """The spacing of x-axis ticks from 0 to ``last``: evenly spaced, at most MAX_TICKS.
+
+    :param last: The last time on the axis.
+    :return: The smallest of 1, 2, 5, 10, 20, 50, ... that fits.
+    """
+    scale = 1
+    while True:
+        for base in TICK_STEPS:
+            step = base * scale
+            if last // step + 1 <= MAX_TICKS:
+                return step
+        scale *= 10
 
 
 def format_p_value(p_value: float) -> str:
