@@ -10,7 +10,7 @@ authors:
     family-names: Chauhan
   - given-names: Daylen
     family-names: Mackey
-version: 1.0.1
+version: 1.0.2
 date-released: "2026-12-06"
 repository-code: "https://github.com/CW-Trial-Analytics/cwta-python"
 url: "https://cwtrialanalytics.com"
