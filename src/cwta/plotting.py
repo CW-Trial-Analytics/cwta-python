@@ -29,7 +29,7 @@ DEFAULTS = {
 }
 
 # Trajectory plot layout. Positions given as fractions of the plot area ("paper" units).
-MAX_TICKS = 11  # most x-axis ticks, each with a number-at-risk count below it
+MAX_TICKS = 13  # most x-axis ticks, each with a number-at-risk count below it
 TICK_STEPS = (1, 2, 5)  # tick spacing is one of these times a power of ten
 AT_RISK_ROWS_Y = (-0.2, -0.27)  # control row, experimental row
 AT_RISK_LABEL_X = -0.05
